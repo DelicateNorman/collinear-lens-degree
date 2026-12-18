@@ -1,0 +1,11 @@
+# Why the transfer counts the available roots
+
+For these tridiagonal matrices a same-size minor $B_{S,T}$ is nonzero precisely when the increasing lists $s_i,t_i$ have $|s_i-t_i|\le1$ for all $i$. Indeed restore the symmetric positive definite normalization and flip alternate rows and corresponding columns to give positive neighboring entries. This preserves nonvanishing. The Cholesky factor $L$ is lower bidiagonal with positive diagonal and subdiagonal by the usual recursion. In $LL^{\mathsf T}$ apply Cauchy–Binet. A minor $L_{S,U}$ is positive when $s_i-u_i\in\{0,1\}$ for all $i$, and zero otherwise: a crossing in any nonzero permutation would require two selected column indices in reversed strict order, impossible for those two-entry row ranges. Thus there is no cancellation. A common $U$ exists precisely under the claimed condition, taking $u_i=\min(s_i,t_i)$ for sufficiency.
+
+Here is the correspondence with the transfer of [An, Eq. (18)](https://arxiv.org/abs/2610.25594v1) and [Jung, §3 and Appendix A.3](https://doi.org/10.5281/zenodo.25232722). Scan the two increasing lists from left to right. Between successive sites the unmatched prefix has size at most one, as two waiting entries on the same side cannot both be paired at the next site. A waiting entry must match at the current site. With nothing waiting, selecting neither or both keeps balance with weights $g_i^2$ or $1$; selecting just one leaves one waiting with weight $g_i$. With one waiting, selection of the opposite side is mandatory. Selecting only that side restores balance with weight $g_i$; selecting both carries the same imbalance forward with weight one. These rules also suffice, pairing in order, when the final imbalance is zero.
+
+Hence the balanced weight and the sum of both waiting weights start at $(1,0)$ and are updated by
+$$
+            \begin{pmatrix}1+g_i^2&g_i\\2g_i&1\end{pmatrix}.
+$$
+The final first coordinate is $C$. The second coordinate here is twice the one in An, Eq. (18), and agrees with Jung’s convention. This explains the matching identity for arbitrary lengths without relying on extrapolation of finite examples. We use the transfer as a known benchmark. Our physical bound uses the degree calculation, not a claim about Newton polytopes at special coefficients.
